@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+<% if (!isAuthenticated) { %>
+<section class="hero">
+    <h1>Where great ideas find their audience.</h1>
+    <p>Read, write, and grow with a community of thousands. BlogNode provides a seamless reading and writing experience with premium aesthetics.</p>
+    
+    <div style="margin-top: 32px; display: flex; gap: 16px; justify-content: center;">
+        <a href="/auth/signup" class="btn btn-primary">Start Writing For Free</a>
+    </div>
+</section>
+<% } else { %>
+<div style="background: linear-gradient(135deg, var(--primary-hover), var(--secondary-color)); border-radius: var(--radius); padding: 40px; color: white; text-align: center; margin-bottom: 48px; margin-top: 20px;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 16px; color: white;">Welcome back, <%= currentUser.name.split(' ')[0] %>!</h1>
+    <p style="font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px;">
+        Explore the latest articles from the tech community.
+    </p>
+    <a href="/blogs/new" class="btn btn-outline" style="color: white !important; border-color: rgba(255,255,255,0.5);">Publish New Story</a>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--border-color); padding-bottom: 16px; margin-bottom: 24px;">
+    <h2 style="font-size: 2rem; color: var(--text-main);">Latest Articles</h2>
+    <span style="color: var(--text-muted); font-weight: 500;">Trending Right Now</span>
+</div>
+
+<% if (blogs && blogs.length > 0) { %>
+    <div class="blog-grid" style="margin-bottom: 40px;">
+        <% blogs.forEach(blog => { %>
+            <div class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="/uploads/<%= blog.image %>" alt="<%= blog.title %>" class="blog-img" onerror="this.src='/uploads/no-photo.jpg'">
+                </div>
+                <div class="blog-content">
+                    <h3 class="blog-title"><a href="/blogs/<%= blog._id %>"><%= blog.title %></a></h3>
+                    <p class="blog-desc"><%= blog.content %></p>
+                    
+                    <% if(isAuthenticated && blog.author && blog.author._id.toString() === currentUser.id) { %>
+                        <div style="padding-top: 16px; display: flex; gap: 8px; margin-top: auto; margin-bottom: 20px;">
+                            <a href="/blogs/<%= blog._id %>/edit" class="btn btn-outline btn-small" style="flex: 1; border-radius: 8px;">Edit</a>
+                            <form action="/blogs/<%= blog._id %>/delete" method="POST" style="flex: 1; display: flex;">
+                                <button type="submit" class="btn btn-danger btn-small" style="width: 100%; border-radius: 8px;">Delete</button>
+                            </form>
+                        </div>
+                    <% } %>
+
+                    <div class="blog-meta" style="<%= (isAuthenticated && blog.author && blog.author._id.toString() === currentUser.id) ? 'margin-top: 0;' : '' %>">
+                        <span style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; font-weight: bold;">
+                                <%= blog.author ? blog.author.name.charAt(0).toUpperCase() : 'A' %>
+                            </div>
+                            <b style="color: var(--text-main);"><%= blog.author ? blog.author.name : 'Anonymous' %></b>
+                        </span>
+                        <span><%= new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } else { %>
+    <div class="empty-state">
+        <h3>It's pretty quiet here...</h3>
+        <p>There are no articles published yet. Be the first one to share your thoughts!</p>
+        <br>
+        <a href="/blogs/new" class="btn btn-primary">Write the first blog</a>
+    </div>
+<% } %>
+<% } %>
+
+<%- include('partials/footer') %>

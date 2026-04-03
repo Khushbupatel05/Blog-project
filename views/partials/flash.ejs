@@ -1,0 +1,32 @@
+<!-- Error arrays passed directly into render context -->
+<% if (typeof errors !=='undefined' && Array.isArray(errors) && errors.length> 0) { %>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let errorMessages = <% - JSON.stringify(errors || []) %>;
+
+      errorMessages.forEach(function (error) {
+        if (typeof Toastify !== 'undefined') {
+          Toastify({
+            text: error,
+            duration: 5000,
+            close: true,
+            gravity: "top",
+            position: "right",
+            style: {
+              background: "#ffffff",
+              color: "#333",
+              borderLeft: "6px solid #ef4444",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+              borderRadius: "8px",
+              fontFamily: "Inter, sans-serif",
+              fontWeight: "500",
+              padding: "16px 24px"
+            }
+          }).showToast();
+        } else {
+          console.error("Toastify is not defined");
+        }
+      });
+    });
+  </script>
+  <% } %>

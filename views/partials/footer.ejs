@@ -1,0 +1,77 @@
+        </div>
+    </main>
+
+   
+    
+    <footer style="background: white; padding: 40px 0 30px; border-top: 1px solid var(--border-color); margin-top: auto; text-align: center;">
+        <div class="container">
+            <% 
+              const quotes = [
+                "“The only way to do great work is to love what you do.”",
+                "“Every expert was once a beginner.”",
+                "“First, solve the problem. Then, write the code.”",
+                "“Make it work, make it right, make it fast.”",
+                "“Code is like humor. When you have to explain it, it’s bad.”",
+                "“Consistency is what transforms average into excellence.”"
+              ];
+              const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            %>
+            <p style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--primary-color); font-weight: 600; font-style: italic; margin-bottom: 12px; letter-spacing: -0.01em;">
+                <%= randomQuote %>
+            </p>
+            <!-- <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">
+                &copy; <%= new Date().getFullYear() %> BlogNode. Keep building.
+            </p> -->
+        </div>
+    </footer>
+
+    <!-- Toastify JS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <% if (typeof success_msg !== 'undefined' && success_msg != '') { %>
+        <script>
+            Toastify({
+                text: "<%= success_msg %>",
+                duration: 4000,
+                close: true,
+                gravity: "top", 
+                position: "right",
+                style: {
+                    background: "#ffffff",
+                    color: "#333",
+                    borderLeft: "6px solid #10b981",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                    borderRadius: "8px",
+                    fontFamily: "Inter, sans-serif",
+                    fontWeight: "500",
+                    padding: "16px 24px"
+                },
+                stopOnFocus: true
+            }).showToast();
+        </script>
+    <% } %>
+
+    <% if (typeof error_msg !== 'undefined' && error_msg != '') { %>
+        <script>
+            Toastify({
+                text: "<%= error_msg %>",
+                duration: 4000,
+                close: true,
+                gravity: "top", 
+                position: "right",
+                style: {
+                    background: "#ffffff",
+                    color: "#333",
+                    borderLeft: "6px solid #ef4444",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+                    borderRadius: "8px",
+                    fontFamily: "Inter, sans-serif",
+                    fontWeight: "500",
+                    padding: "16px 24px"
+                },
+                stopOnFocus: true
+            }).showToast();
+        </script>
+    <% } %>
+</body>
+</html>

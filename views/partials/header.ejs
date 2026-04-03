@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title != 'undefined' ? title : 'BlogNode - Unleash Your Ideas' %></title>
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+  
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand">BlogNode.</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <% if(isAuthenticated) { %>
+                    <li><a href="/blogs/new" class="btn btn-outline btn-small">Write a Story</a></li>
+                    <li><a href="/auth/logout">Sign Out</a></li>
+                <% } else { %>
+                    <li><a href="/auth/login">Log In</a></li>
+                    <li><a href="/auth/signup" class="btn btn-primary btn-small">Get Started</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    
+    <main class="main-content">
+        <div class="container">
+            <%- include('flash') %>
